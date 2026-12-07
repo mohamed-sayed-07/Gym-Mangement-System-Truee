@@ -1,4 +1,5 @@
 using Gym_Mangement_System.Contexts;
+using Gym_Mangement_System.NewFolder;
 using Gym_Mangement_System.Repositories;
 using Gym_Mangement_System.Repositories.Repositories.contract;
 using Gym_Mangement_System.Services.classes;
@@ -27,6 +28,15 @@ namespace Gym_Mangement_System
             builder.Services.AddScoped<IPlanServices, PlanServices>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+            builder.Services.AddAutoMapper(options =>
+            {
+                options.AddProfile(new MappingProfile());
+
+
+            });
+                
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
